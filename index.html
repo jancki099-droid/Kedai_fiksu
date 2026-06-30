@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<!-- ============================================================
+     KEDAI FIKSU — WEBSITE KEDAI MODERN & ESTETIK (SATU FILE HTML)
+     Tema: Kayu, Cokelat Tua, Hitam, Krem, Putih
+     Data lokasi: Jl. Kabupaten, Elfule, Kec. Namrole,
+     Kabupaten Buru Selatan, Maluku (dari Google Maps)
+     ============================================================ -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kedai Fiksu | Ayam Geprek &amp; Kedai Hangat — Namrole</title>
+<meta name="description" content="Kedai Fiksu — kedai ayam geprek modern di Namrole, Buru Selatan, Maluku. Lihat menu, galeri, dan pesan meja Anda.">
+
+<!-- ===================== GOOGLE FONTS ===================== -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- ===================== FONT AWESOME ===================== -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+/* =====================================================================
+   1. RESET & DESIGN TOKENS
+   ===================================================================== */
+:root{
+  --wood-dark:    #2b1d14;   /* cokelat tua / kayu gelap */
+  --wood:         #4a2f20;   /* cokelat kayu utama */
+  --bark:         #1c140e;   /* hampir hitam, untuk teks/footer */
+  --black:        #15100c;
+  --cream:        #f4ead9;   /* krem hangat */
+  --cream-soft:   #fbf6ec;
+  --white:        #ffffff;
+  --amber:        #c8893f;   /* aksen kayu madu */
+  --amber-light:  #e3b97a;
+  --gray-warm:    #8a7c6c;
+
+  --font-display: 'Playfair Display', serif;
+  --font-body:    'Poppins', sans-serif;
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --trans: 0.4s var(--ease);
+
+  --radius: 8px;
+}
+
+*,*::before,*::after{ box-sizing:border-box; margin:0; padding:0; }
+html{ scroll-behavior:smooth; }
+body{
+  background:var(--cream-soft);
+  color:var(--bark);
+  font-family:var(--font-body);
+  line-height:1.7;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+img{ max-width:100%; display:block; }
+a{ color:inherit; text-decoration:none; }
+ul{ list-style:none; }
+button{ font-family:inherit; border:none; cursor:pointer; background:none; }
+
+::selection{ background:var(--amber); color:var(--white); }
+::-webkit-scrollbar{ width:10px; }
+::-webkit-scrollbar-track{ background:var(--cream); }
+::-webkit-scrollbar-thumb{ background:var(--wood); border-radius:10px; }
+::-webkit-scrollbar-thumb:hover{ background:var(--amber); }
+
+/* =====================================================================
+   2. UTILITIES
+   ===================================================================== */
+.container{ width:100%; max-width:1240px; margin:0 auto; padding:0 24px; }
+.eyebrow{
+  display:inline-flex; align-items:center; gap:12px;
+  text-transform:uppercase; letter-spacing:0.22em; font-size:0.76rem;
+  color:var(--amber); font-weight:600; margin-bottom:16px;
+}
+.eyebrow::before{ content:""; width:26px; height:2px; background:var(--amber); display:inline-block; }
+.section-title{
+  font-family:var(--font-display); font-weight:700;
+  font-size:clamp(2rem, 4.4vw, 3.3rem); line-height:1.18; color:var(--wood-dark);
+}
+.section-title em{ font-style:italic; color:var(--amber); font-weight:600; }
+.section-sub{ margin-top:14px; max-width:560px; color:var(--gray-warm); font-size:1rem; }
+.section-head{ text-align:center; max-width:680px; margin:0 auto 56px; }
+.section-pad{ padding:110px 0; }
+.wood-bg{ background:var(--cream); }
+.dark-bg{ background:var(--bark); color:var(--cream); }
+.dark-bg .gray-warm-text{ color:#bfae98; }
+
+.btn{
+  display:inline-flex; align-items:center; gap:10px;
+  padding:15px 32px; font-size:0.84rem; font-weight:600;
+  text-transform:uppercase; letter-spacing:0.1em;
+  border-radius:50px; transition:var(--trans); cursor:pointer; white-space:nowrap;
+}
+.btn-primary{
+  background:var(--amber); color:var(--bark);
+  box-shadow:0 12px 26px -10px rgba(200,137,63,0.55);
+}
+.btn-primary:hover{ background:var(--amber-light); transform:translateY(-3px); box-shadow:0 16px 32px -10px rgba(200,137,63,0.7); }
+.btn-outline{ border:1.5px solid var(--cream); color:var(--cream); }
+.btn-outline:hover{ background:var(--cream); color:var(--wood-dark); transform:translateY(-3px); }
+.btn-dark{ background:var(--wood-dark); color:var(--cream); }
+.btn-dark:hover{ background:var(--bark); transform:translateY(-3px); }
+
+/* Reveal animation engine */
+.reveal{ opacity:0; transition:opacity 0.9s var(--ease), transform 0.9s var(--ease); }
+.reveal.fade{ transform:none; }
+.reveal.slide-up{ transform:translateY(48px); }
+.reveal.zoom-in{ transform:scale(0.85); }
+.reveal.is-visible{ opacity:1; transform:none; }
+.reveal.d1{ transition-delay:0.1s; }
+.reveal.d2{ transition-delay:0.2s; }
+.reveal.d3{ transition-delay:0.3s; }
+.reveal.d4{ transition-delay:0.4s; }
+
+@media (prefers-reduced-motion: reduce){
+  html{ scroll-behavior:auto; }
+  .reveal{ transition:none !important; opacity:1 !important; transform:none !important; }
+  *{ animation-duration:0.001ms !important; }
+}
+
+/* =====================================================================
+   3. LOADING SCREEN
+   ===================================================================== */
+#loader{
+  position:fixed; inset:0; z-index:9999; background:var(--bark);
+  display:flex; align-items:center; justify-content:center; flex-direction:column;
+  transition:opacity 0.6s ease, visibility 0.6s ease;
+}
+#loader.hidden{ opacity:0; visibility:hidden; pointer-events:none; }
+.loader-ring{
+  width:64px; height:64px; border-radius:50%;
+  border:3px solid rgba(244,234,217,0.15); border-top-color:var(--amber);
+  animation:spin 0.9s linear infinite;
+}
+@keyframes spin{ to{ transform:rotate(360deg); } }
+.loader-text{ margin-top:22px; font-family:var(--font-display); letter-spacing:0.1em; color:var(--cream); font-size:1.1rem; }
+.loader-text em{ color:var(--amber); font-style:italic; }
+
+/* =====================================================================
+   4. NAVBAR
+   ===================================================================== */
+header#navbar{
+  position:fixed; top:0; left:0; right:0; z-index:1000;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:24px 5vw; background:transparent;
+  transition:background 0.4s ease, padding 0.4s ease, box-shadow 0.4s ease;
+}
+header#navbar.scrolled{
+  background:rgba(28,20,14,0.94); backdrop-filter:blur(12px);
+  padding:14px 5vw; box-shadow:0 6px 24px rgba(0,0,0,0.3);
+}
+.logo{
+  font-family:var(--font-display); font-size:1.45rem; font-weight:700; color:var(--cream);
+  display:flex; align-items:center; gap:10px;
+}
+.logo .ic{
+  width:38px; height:38px; border-radius:50%; background:var(--amber); color:var(--bark);
+  display:flex; align-items:center; justify-content:center; font-size:1rem;
+}
+.logo em{ font-style:italic; color:var(--amber); }
+
+.nav-links{ display:flex; align-items:center; gap:34px; }
+.nav-links a{
+  font-size:0.82rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--cream);
+  position:relative; padding-bottom:5px; transition:color 0.3s ease;
+}
+.nav-links a::after{
+  content:""; position:absolute; left:0; bottom:0; width:0; height:2px; background:var(--amber);
+  transition:width 0.35s ease;
+}
+.nav-links a:hover{ color:var(--amber); }
+.nav-links a:hover::after{ width:100%; }
+
+.nav-cta{ display:flex; align-items:center; gap:16px; }
+.nav-cta .btn{ padding:11px 22px; font-size:0.76rem; }
+
+.burger{ display:none; flex-direction:column; gap:5px; width:28px; cursor:pointer; z-index:1100; }
+.burger span{ height:2px; width:100%; background:var(--cream); transition:var(--trans); }
+.burger.open span:nth-child(1){ transform:translateY(7px) rotate(45deg); }
+.burger.open span:nth-child(2){ opacity:0; }
+.burger.open span:nth-child(3){ transform:translateY(-7px) rotate(-45deg); }
+
+@media(max-width:980px){
+  .nav-links, .nav-cta .btn-outline{ display:none; }
+  .burger{ display:flex; }
+}
+
+.mobile-menu{
+  position:fixed; top:0; right:-100%; width:78%; max-width:330px; height:100vh; z-index:1050;
+  background:var(--wood-dark); padding:110px 34px 40px;
+  display:flex; flex-direction:column; gap:28px; transition:right 0.5s var(--ease);
+}
+.mobile-menu.open{ right:0; }
+.mobile-menu a{ font-family:var(--font-display); font-size:1.25rem; color:var(--cream); }
+.mobile-menu a:hover{ color:var(--amber); }
+.mobile-overlay{
+  position:fixed; inset:0; background:rgba(0,0,0,0.55); z-index:1040; opacity:0; pointer-events:none;
+  transition:opacity 0.4s ease;
+}
+.mobile-overlay.open{ opacity:1; pointer-events:all; }
+
+/* =====================================================================
+   5. HERO (dengan parallax ringan)
+   ===================================================================== */
+.hero{
+  height:100vh; min-height:620px; position:relative; display:flex; align-items:center; overflow:hidden;
+}
+.hero-bg{
+  position:absolute; inset:-10% -5%; z-index:0; will-change:transform;
+  background:
+    linear-gradient(180deg, rgba(21,16,12,0.5) 0%, rgba(21,16,12,0.78) 60%, var(--bark) 100%),
+    url('https://images.unsplash.com/photo-1432139509613-5c4255815697?q=80&w=1920&auto=format&fit=crop') center/cover no-repeat;
+}
+.hero-content{ position:relative; z-index:2; max-width:740px; padding:0 5vw; color:var(--cream); }
+.hero .eyebrow{ color:var(--amber-light); }
+.hero h1{
+  font-family:var(--font-display); font-weight:800;
+  font-size:clamp(2.5rem, 6.6vw, 5.1rem); line-height:1.08;
+}
+.hero h1 em{ font-style:italic; color:var(--amber); display:block; }
+.hero p{ margin-top:20px; font-size:1.08rem; color:#e7dcc8; max-width:46ch; }
+.hero-btns{ margin-top:38px; display:flex; gap:18px; flex-wrap:wrap; }
+
+.scroll-cue{
+  position:absolute; bottom:34px; left:50%; transform:translateX(-50%); z-index:2;
+  display:flex; flex-direction:column; align-items:center; gap:8px; color:#bfae98;
+  font-size:0.7rem; letter-spacing:0.18em; text-transform:uppercase;
+}
+.scroll-cue .mouse{
+  width:24px; height:38px; border:2px solid var(--amber); border-radius:14px; position:relative;
+}
+.scroll-cue .mouse::after{
+  content:""; position:absolute; top:6px; left:50%; transform:translateX(-50%);
+  width:4px; height:8px; background:var(--amber); border-radius:2px; animation:mouseDot 1.6s ease-in-out infinite;
+}
+@keyframes mouseDot{ 0%{ opacity:1; top:6px; } 100%{ opacity:0; top:20px; } }
+
+/* =====================================================================
+   6. TENTANG KEDAI
+   ===================================================================== */
+.about-grid{ display:grid; grid-template-columns:0.9fr 1.1fr; gap:74px; align-items:center; }
+@media(max-width:900px){ .about-grid{ grid-template-columns:1fr; gap:46px; } }
+
+.about-imgwrap{ position:relative; }
+.about-img-main{
+  border-radius:var(--radius); overflow:hidden; box-shadow:0 30px 56px -22px rgba(43,29,20,0.45);
+  border:8px solid var(--white);
+}
+.about-img-main img{ height:460px; object-fit:cover; transition:transform 1s var(--ease); }
+.about-img-main:hover img{ transform:scale(1.07); }
+.about-img-float{
+  position:absolute; bottom:-30px; right:-30px; width:48%;
+  border:7px solid var(--cream-soft); border-radius:var(--radius); overflow:hidden;
+  box-shadow:0 18px 36px -14px rgba(43,29,20,0.5);
+}
+.about-img-float img{ height:190px; object-fit:cover; }
+@media(max-width:560px){ .about-img-float{ display:none; } }
+
+.about-stats{ display:flex; gap:38px; margin-top:42px; flex-wrap:wrap; }
+.stat .num{ font-family:var(--font-display); font-size:2.2rem; color:var(--amber); font-weight:700; }
+.stat .label{ font-size:0.78rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--gray-warm); margin-top:4px; }
+
+/* =====================================================================
+   7. MENU TABS
+   ===================================================================== */
+.menu-tabs{ display:flex; justify-content:center; gap:12px; margin-bottom:54px; flex-wrap:wrap; }
+.tab-btn{
+  padding:12px 26px; border:1.5px solid var(--wood); border-radius:50px;
+  font-size:0.8rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--wood);
+  transition:var(--trans);
+}
+.tab-btn.active, .tab-btn:hover{ background:var(--wood); color:var(--cream); }
+.tab-panel{ display:none; }
+.tab-panel.active{ display:block; animation:fadeInPanel 0.6s var(--ease); }
+@keyframes fadeInPanel{ from{ opacity:0; transform:translateY(14px); } to{ opacity:1; transform:none; } }
+
+.menu-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:32px; }
+@media(max-width:980px){ .menu-grid{ grid-template-columns:repeat(2,1fr); } }
+@media(max-width:640px){ .menu-grid{ grid-template-columns:1fr; } }
+
+.menu-card{
+  background:var(--white); border-radius:var(--radius); overflow:hidden;
+  box-shadow:0 10px 26px -16px rgba(43,29,20,0.25);
+  transition:transform 0.5s var(--ease), box-shadow 0.5s var(--ease);
+}
+.menu-card:hover{ transform:translateY(-10px); box-shadow:0 28px 46px -20px rgba(43,29,20,0.32); }
+.menu-card .img-wrap{ height:210px; overflow:hidden; position:relative; }
+.menu-card .img-wrap img{ width:100%; height:100%; object-fit:cover; transition:transform 0.7s var(--ease); }
+.menu-card:hover .img-wrap img{ transform:scale(1.12) rotate(0.5deg); }
+.menu-card .badge{
+  position:absolute; top:14px; left:14px; background:var(--amber); color:var(--bark);
+  font-size:0.66rem; text-transform:uppercase; letter-spacing:0.06em; font-weight:700;
+  padding:5px 12px; border-radius:20px;
+}
+.menu-card .body{ padding:22px 24px 26px; }
+.menu-card .row-top{ display:flex; justify-content:space-between; align-items:baseline; gap:10px; }
+.menu-card h3{ font-family:var(--font-display); font-size:1.15rem; color:var(--wood-dark); }
+.menu-card .price{ font-family:var(--font-display); color:var(--amber); font-weight:700; font-size:1.05rem; white-space:nowrap; }
+.menu-card p{ margin-top:9px; font-size:0.87rem; color:var(--gray-warm); }
+.menu-card .spice{ margin-top:12px; font-size:0.85rem; letter-spacing:2px; }
+
+/* =====================================================================
+   8. GALERI
+   ===================================================================== */
+.gallery-grid{ display:grid; grid-template-columns:repeat(4,1fr); grid-auto-rows:190px; gap:14px; }
+.gallery-grid .g1{ grid-column:span 2; grid-row:span 2; }
+.gallery-grid .g4{ grid-column:span 2; }
+@media(max-width:880px){
+  .gallery-grid{ grid-template-columns:repeat(2,1fr); grid-auto-rows:150px; }
+  .gallery-grid .g1{ grid-column:span 2; grid-row:span 2; }
+  .gallery-grid .g4{ grid-column:span 2; }
+}
+.gallery-item{ position:relative; overflow:hidden; border-radius:6px; cursor:pointer; }
+.gallery-item img{ width:100%; height:100%; object-fit:cover; transition:transform 0.7s var(--ease), filter 0.5s ease; filter:saturate(0.92); }
+.gallery-item:hover img, .gallery-item.force-hover img{ transform:scale(1.15); filter:saturate(1.1); }
+.gallery-overlay{
+  position:absolute; inset:0; background:linear-gradient(180deg, transparent 40%, rgba(21,16,12,0.88));
+  display:flex; align-items:flex-end; padding:18px; opacity:0; transition:opacity 0.4s ease;
+}
+.gallery-item:hover .gallery-overlay, .gallery-item.force-hover .gallery-overlay{ opacity:1; }
+.gallery-overlay span{ color:var(--cream); font-family:var(--font-display); font-size:1rem; }
+.gallery-overlay i{ position:absolute; top:16px; right:16px; color:var(--amber); font-size:1.15rem; }
+
+/* =====================================================================
+   9. TESTIMONI SLIDER
+   ===================================================================== */
+.testi-wrap{ max-width:740px; margin:0 auto; text-align:center; position:relative; }
+.testi-slide{ display:none; animation:fadeInPanel 0.8s var(--ease); }
+.testi-slide.active{ display:block; }
+.testi-quote{ color:var(--amber); font-size:2.2rem; margin-bottom:16px; }
+.testi-text{ font-family:var(--font-display); font-style:italic; font-size:1.3rem; color:var(--cream); line-height:1.6; }
+.testi-name{ margin-top:26px; font-weight:600; color:var(--amber-light); letter-spacing:0.03em; }
+.testi-role{ font-size:0.78rem; color:#bfae98; text-transform:uppercase; letter-spacing:0.08em; margin-top:4px; }
+.testi-stars{ margin-top:10px; color:var(--amber); font-size:0.85rem; letter-spacing:2px; }
+.testi-dots{ display:flex; justify-content:center; gap:10px; margin-top:38px; }
+.testi-dots button{ width:9px; height:9px; border-radius:50%; background:rgba(244,234,217,0.25); transition:var(--trans); }
+.testi-dots button.active{ background:var(--amber); width:24px; border-radius:5px; }
+
+/* =====================================================================
+   10. JAM, ALAMAT, KONTAK STRIP
+   ===================================================================== */
+.info-strip{ display:grid; grid-template-columns:repeat(3,1fr); gap:0; border-radius:var(--radius); overflow:hidden; border:1px solid #e7dac0; }
+@media(max-width:880px){ .info-strip{ grid-template-columns:1fr; } }
+.info-block{ padding:44px 36px; background:var(--white); border-right:1px solid #e7dac0; transition:background 0.4s ease; }
+.info-block:last-child{ border-right:none; }
+.info-block:hover{ background:#fbf2e2; }
+.info-block i{ color:var(--amber); font-size:1.5rem; margin-bottom:16px; display:block; }
+.info-block h4{ font-family:var(--font-display); font-size:1.15rem; color:var(--wood-dark); margin-bottom:14px; }
+.hours-row{ display:flex; justify-content:space-between; font-size:0.86rem; color:var(--gray-warm); padding:5px 0; }
+.hours-row span:last-child{ color:var(--wood-dark); font-weight:500; }
+.info-block p{ font-size:0.9rem; color:var(--gray-warm); }
+.info-block a.wa-link{ display:inline-flex; align-items:center; gap:8px; margin-top:12px; color:var(--amber); font-weight:600; font-size:0.88rem; }
+
+/* =====================================================================
+   11. MAP + FORM PESAN
+   ===================================================================== */
+.map-res-grid{ display:grid; grid-template-columns:1fr 1fr; gap:46px; align-items:stretch; }
+@media(max-width:980px){ .map-res-grid{ grid-template-columns:1fr; } }
+.map-frame{ border-radius:var(--radius); overflow:hidden; border:1px solid #e7dac0; min-height:460px; }
+.map-frame iframe{ width:100%; height:100%; min-height:460px; border:0; }
+
+.res-form{ background:var(--white); border-radius:var(--radius); padding:42px; border:1px solid #e7dac0; }
+.res-form h3{ font-family:var(--font-display); font-size:1.6rem; color:var(--wood-dark); margin-bottom:8px; }
+.res-form .section-sub{ margin-bottom:28px; }
+.form-row{ display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:16px; }
+@media(max-width:520px){ .form-row{ grid-template-columns:1fr; } }
+.field{ display:flex; flex-direction:column; gap:7px; }
+.field label{ font-size:0.76rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--gray-warm); }
+.field input, .field select, .field textarea{
+  background:var(--cream-soft); border:1px solid #e7dac0; border-radius:6px;
+  padding:12px 15px; color:var(--wood-dark); font-family:var(--font-body); font-size:0.9rem;
+  transition:border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.field input:focus, .field select:focus, .field textarea:focus{
+  outline:none; border-color:var(--amber); box-shadow:0 0 0 3px rgba(200,137,63,0.18);
+}
+.field textarea{ resize:vertical; min-height:86px; }
+.res-form .btn{ width:100%; justify-content:center; margin-top:6px; }
+
+/* =====================================================================
+   12. FAQ ACCORDION
+   ===================================================================== */
+.faq-list{ max-width:760px; margin:0 auto; }
+.faq-item{ border-bottom:1px solid #e7dac0; }
+.faq-q{
+  width:100%; display:flex; justify-content:space-between; align-items:center;
+  padding:24px 4px; text-align:left; font-family:var(--font-display); font-size:1.08rem; color:var(--wood-dark);
+}
+.faq-q i{ color:var(--amber); transition:transform 0.4s var(--ease); flex-shrink:0; margin-left:14px; }
+.faq-item.open .faq-q i{ transform:rotate(45deg); }
+.faq-a{
+  max-height:0; overflow:hidden; transition:max-height 0.45s var(--ease), padding 0.45s ease;
+  font-size:0.92rem; color:var(--gray-warm); padding:0 4px;
+}
+.faq-item.open .faq-a{ max-height:240px; padding:0 4px 24px; }
+
+/* =====================================================================
+   13. FOOTER
+   ===================================================================== */
+footer{ background:var(--bark); color:var(--cream); padding:86px 0 0; }
+.footer-grid{ display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:48px; padding-bottom:56px; }
+@media(max-width:880px){ .footer-grid{ grid-template-columns:1fr 1fr; } }
+@media(max-width:520px){ .footer-grid{ grid-template-columns:1fr; } }
+.footer-brand .logo{ margin-bottom:16px; }
+.footer-brand p{ color:#bfae98; font-size:0.89rem; max-width:32ch; }
+.footer-social{ display:flex; gap:13px; margin-top:22px; }
+.footer-social a{
+  width:38px; height:38px; border:1px solid #4a3c2c; border-radius:50%;
+  display:flex; align-items:center; justify-content:center; color:var(--amber);
+  transition:var(--trans);
+}
+.footer-social a:hover{ background:var(--amber); color:var(--bark); transform:translateY(-4px); }
+.footer-col h5{ font-family:var(--font-display); color:var(--cream); font-size:1.02rem; margin-bottom:20px; }
+.footer-col a, .footer-col p{ display:block; color:#bfae98; font-size:0.89rem; margin-bottom:12px; transition:color 0.3s ease; }
+.footer-col a:hover{ color:var(--amber); }
+.footer-bottom{
+  border-top:1px solid #2e2419; padding:24px 0; display:flex; justify-content:space-between;
+  flex-wrap:wrap; gap:10px; font-size:0.8rem; color:#8a7c6c;
+}
+.footer-bottom a{ color:var(--amber); }
+
+/* =====================================================================
+   14. FLOATING BUTTONS + TOAST NOTIFICATION
+   ===================================================================== */
+#backToTop{
+  position:fixed; bottom:28px; right:28px; z-index:900;
+  width:48px; height:48px; border-radius:50%; background:var(--amber); color:var(--bark); font-size:1.05rem;
+  display:flex; align-items:center; justify-content:center;
+  opacity:0; transform:translateY(18px); pointer-events:none; transition:var(--trans);
+  box-shadow:0 10px 22px -8px rgba(200,137,63,0.6);
+}
+#backToTop.show{ opacity:1; transform:none; pointer-events:all; }
+#backToTop:hover{ background:var(--amber-light); transform:translateY(-4px); }
+
+#waFloat{
+  position:fixed; bottom:28px; left:28px; z-index:900;
+  width:52px; height:52px; border-radius:50%; background:#25D366; color:#fff;
+  display:flex; align-items:center; justify-content:center; font-size:1.35rem;
+  box-shadow:0 10px 22px -8px rgba(37,211,102,0.6);
+  animation:waPulse 2.4s ease-in-out infinite;
+}
+@keyframes waPulse{
+  0%,100%{ box-shadow:0 0 0 0 rgba(37,211,102,0.5); }
+  50%{ box-shadow:0 0 0 11px rgba(37,211,102,0); }
+}
+
+.toast{
+  position:fixed; top:24px; right:24px; z-index:9998;
+  background:var(--wood-dark); color:var(--cream); padding:18px 22px;
+  border-radius:8px; display:flex; align-items:center; gap:14px;
+  box-shadow:0 18px 40px -14px rgba(0,0,0,0.5);
+  transform:translateX(120%); transition:transform 0.5s var(--ease);
+  max-width:320px;
+}
+.toast.show{ transform:translateX(0); }
+.toast i.toast-icon{ color:var(--amber); font-size:1.3rem; flex-shrink:0; }
+.toast .toast-text strong{ display:block; font-family:var(--font-display); font-size:0.98rem; margin-bottom:2px; }
+.toast .toast-text span{ font-size:0.82rem; color:#cabba3; }
+@media(max-width:520px){ .toast{ left:16px; right:16px; max-width:none; } }
+
+/* Section divider */
+.divider-shape{ height:1px; background:linear-gradient(90deg, transparent, #e7dac0, transparent); }
+</style>
+</head>
+<body>
+
+<!-- =========================================================
+     LOADING SCREEN
+========================================================= -->
+<div id="loader">
+  <div class="loader-ring"></div>
+  <div class="loader-text">KEDAI <em>FIKSU</em></div>
+</div>
+
+<!-- =========================================================
+     NAVBAR
+========================================================= -->
+<header id="navbar">
+  <a href="#hero" class="logo"><span class="ic"><i class="fa-solid fa-mug-saucer"></i></span>Kedai <em>Fiksu</em></a>
+
+  <nav class="nav-links">
+    <a href="#tentang">Tentang</a>
+    <a href="#menu">Menu</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#testimoni">Testimoni</a>
+    <a href="#faq">FAQ</a>
+    <a href="#kontak">Kontak</a>
+  </nav>
+
+  <div class="nav-cta">
+    <a href="#pesan" class="btn btn-outline">Pesan Sekarang</a>
+    <div class="burger" id="burger"><span></span><span></span><span></span></div>
+  </div>
+</header>
+
+<div class="mobile-overlay" id="mobileOverlay"></div>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#tentang">Tentang</a>
+  <a href="#menu">Menu</a>
+  <a href="#galeri">Galeri</a>
+  <a href="#testimoni">Testimoni</a>
+  <a href="#faq">FAQ</a>
+  <a href="#kontak">Kontak</a>
+  <a href="#pesan">Pesan Sekarang</a>
+</div>
+
+<!-- =========================================================
+     HERO (parallax ringan via JS pada .hero-bg)
+========================================================= -->
+<section class="hero" id="hero">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-content">
+    <div class="eyebrow">Namrole · Buru Selatan · Maluku</div>
+    <h1>Kedai Fiksu<em>Hangat seperti rumah, pedas seperti rindu.</em></h1>
+    <p>Ayam geprek digoreng segar dan sambal diulek langsung di cobek, disajikan dalam suasana kedai yang hangat dan bersahaja.</p>
+    <div class="hero-btns">
+      <a href="#menu" class="btn btn-primary"><i class="fa-solid fa-utensils"></i> Lihat Menu</a>
+      <a href="#pesan" class="btn btn-outline"><i class="fa-brands fa-whatsapp"></i> Pesan Sekarang</a>
+    </div>
+  </div>
+  <div class="scroll-cue"><div class="mouse"></div><span>Scroll</span></div>
+</section>
+
+<!-- =========================================================
+     TENTANG KEDAI
+========================================================= -->
+<section class="section-pad wood-bg" id="tentang">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-imgwrap reveal zoom-in">
+        <div class="about-img-main">
+          <img src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?q=80&w=900&auto=format&fit=crop" alt="Suasana hangat Kedai Fiksu" loading="lazy">
+        </div>
+        <div class="about-img-float">
+          <img src="https://images.unsplash.com/photo-1571091718767-18b5b1457add?q=80&w=600&auto=format&fit=crop" alt="Meja kayu kedai" loading="lazy">
+        </div>
+      </div>
+
+      <div class="about-text reveal slide-up">
+        <div class="eyebrow">Tentang Kedai</div>
+        <h2 class="section-title">Kedai kecil, <em>rasa yang tak terlupakan.</em></h2>
+        <p class="section-sub" style="max-width:620px;">
+          Kedai Fiksu berdiri dari kecintaan pada sambal yang diulek langsung, bukan dibuat massal. Berlokasi di Elfule, Namrole,
+          kami menyajikan ayam geprek dengan tingkat kepedasan sesuai selera, dalam ruang kedai bernuansa kayu yang hangat —
+          tempat yang pas untuk makan santai bersama keluarga atau teman.
+        </p>
+        <div class="about-stats">
+          <div class="stat reveal fade d1"><div class="num">5</div><div class="label">Tingkat Pedas</div></div>
+          <div class="stat reveal fade d2"><div class="num">100%</div><div class="label">Ayam Segar Harian</div></div>
+          <div class="stat reveal fade d3"><div class="num">6</div><div class="label">Hari Buka / Minggu</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="container"><div class="divider-shape"></div></div>
+
+<!-- =========================================================
+     MENU (MAKANAN / MINUMAN / FAVORIT)
+========================================================= -->
+<section class="section-pad wood-bg" id="menu">
+  <div class="container">
+    <div class="section-head reveal fade">
+      <div class="eyebrow" style="justify-content:center;">Menu Kedai</div>
+      <h2 class="section-title">Sajian yang <em>bikin balik lagi.</em></h2>
+      <p class="section-sub" style="margin:14px auto 0;">Dimasak segar setiap hari. Tanyakan menu harian via WhatsApp.</p>
+    </div>
+
+    <div class="menu-tabs">
+      <button class="tab-btn active" data-tab="makanan">Makanan</button>
+      <button class="tab-btn" data-tab="minuman">Minuman</button>
+      <button class="tab-btn" data-tab="favorit">Menu Favorit</button>
+    </div>
+
+    <!-- Panel: Makanan -->
+    <div class="tab-panel active" id="makanan">
+      <div class="menu-grid">
+        <div class="menu-card reveal slide-up">
+          <div class="img-wrap">
+            <span class="badge">Best Seller</span>
+            <img src="https://images.unsplash.com/photo-1631292784640-2b24be784d5d?q=80&w=800&auto=format&fit=crop" alt="Ayam Geprek Original" loading="lazy">
+          </div>
+          <div class="body">
+            <div class="row-top"><h3>Ayam Geprek Original</h3><span class="price">Rp 18K</span></div>
+            <p>Ayam goreng tepung renyah, digeprek dengan sambal bawang khas kedai.</p>
+            <div class="spice">🌶️🌶️🌶️</div>
+          </div>
+        </div>
+
+        <div class="menu-card reveal slide-up d1">
+          <div class="img-wrap"><img src="https://images.unsplash.com/photo-1606728035253-49e8a23146de?q=80&w=800&auto=format&fit=crop" alt="Ayam Geprek Mozarella" loading="lazy"></div>
+          <div class="body">
+            <div class="row-top"><h3>Ayam Geprek Mozarella</h3><span class="price">Rp 23K</span></div>
+            <p>Lelehan keju mozarella di atas ayam geprek panas, gurih dan creamy.</p>
+            <div class="spice">🌶️🌶️</div>
+          </div>
+        </div>
+
+        <div class="menu-card reveal slide-up d2">
+          <div class="img-wrap"><img src="https://images.unsplash.com/photo-1582878826629-29b7ad1cdc43?q=80&w=800&auto=format&fit=crop" alt="Ayam Geprek Telur" loading="lazy"></div>
+          <div class="body">
+            <div class="row-top"><h3>Ayam Geprek Telur</h3><span class="price">Rp 21K</span></div>
+            <p>Dengan tambahan telur ceplok setengah matang di atasnya.</p>
+            <div class="spice">🌶️🌶️🌶️</div>
+          </div>
+        </div>
+
+        <div class="menu-card reveal slide-up">
+          <div class="img-wrap"><img src="https://images.unsplash.com/photo-1604329760661-e71dc83f8f26?q=80&w=800&auto=format&fit=crop" alt="Nasi Lalapan" loading="lazy"></div>
+          <div class="body">
+            <div class="row-top"><h3>Nasi + Lalapan</h3><span class="price">Rp 6K</span></div>
+            <p>Nasi hangat dengan timun segar dan kemangi sebagai pelengkap.</p>
+          </div>
+        </div>
+
+        <div class="menu-card reveal slide-up d1">
+          <div class="img-wrap"><img src="https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?q=80&w=800&auto=format&fit=crop" alt="Jajanan Fiksu" loading="lazy"></div>
+          <div class="body">
+            <div class="row-top"><h3>Jajanan Fiksu</h3><span class="price">Mulai 5K</span></div>
+            <p>Camilan khas kedai dengan varian berbeda setiap harinya.</p>
+          </div>
+        </div>
+
+        <div class="menu-card reveal slide-up d2">
+          <div class="img-wrap">
+            <span class="badge">Hemat</span>
+            <img src="https://images.unsplash.com/photo-1562967914-608f82629710?q=80&w=800&auto=format&fit=crop" alt="Paket Geprek" loading="lazy">
+          </div>
+          <div class="body">
+            <div class="row-top"><h3>Paket Geprek + Es Teh</h3><span class="price">Rp 22K</span></div>
+            <p>Paket lengkap untuk makan siang — geprek, nasi, dan es teh manis.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Panel: Minuman -->
+    <div class="tab-panel" id="minuman">
+      <div class="menu-grid">
+        <div class="menu-card reveal slide-up">
+          <div class="img-wrap"><img src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?q=80&w=800&auto=format&fit=crop" alt="Es Teh Manis" loading="lazy"></div>
+          <div class="body"><div class="row-top"><h3>Es Teh Manis</h3><span class="price">Rp 5K</span></div><p>Teh segar dengan pilihan gula aren, disajikan dingin.</p></div>
+        </div>
+        <div class="menu-card reveal slide-up d1">
+          <div class="img-wrap"><img src="https://images.unsplash.com/photo-1621263764928-df1444c5e859?q=80&w=800&auto=format&fit=crop" alt="Es Jeruk" loading="lazy"></div>
+          <div class="body"><div class="row-top"><h3>Es Jeruk Peras</h3><span class="price">Rp 7K</span></div><p>Perasan jeruk segar tanpa pengawet, manis alami.</p></div>
+        </div>
+        <div class="menu-card reveal slide-up d2">
+          <div class="img-wrap"><img src="https://images.unsplash.com/photo-1497534446932-c925b458314e?q=80&w=800&auto=format&fit=crop" alt="Es Kelapa" loading="lazy"></div>
+          <div class="body"><div class="row-top"><h3>Es Kelapa Muda</h3><span class="price">Rp 12K</span></div><p>Kelapa muda asli khas Maluku, penyegar setelah makan pedas.</p></div>
+        </div>
+        <div class="menu-card reveal slide-up">
+          <div class="img-wrap"><img src="https://images.unsplash.com/photo-1559056199-641a0ac8b55e?q=80&w=800&auto=format&fit=crop" alt="Air Mineral" loading="lazy"></div>
+          <div class="body"><div class="row-top"><h3>Air Mineral</h3><span class="price">Rp 4K</span></div><p>Air mineral dingin dalam kemasan botol.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Panel: Favorit -->
+    <div class="tab-panel" id="favorit">
+      <div class="menu-grid">
+        <div class="menu-card reveal slide-up">
+          <div class="img-wrap">
+            <span class="badge">Favorit #1</span>
+            <img src="https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?q=80&w=800&auto=format&fit=crop" alt="Geprek Level Mantap" loading="lazy">
+          </div>
+          <div class="body"><div class="row-top"><h3>Geprek Level Mantap</h3><span class="price">Rp 18K</span></div><p>Pedas terasa tanpa berlebihan — favorit pelanggan tetap.</p><div class="spice">🌶️🌶️🌶️</div></div>
+        </div>
+        <div class="menu-card reveal slide-up d1">
+          <div class="img-wrap">
+            <span class="badge">Favorit #2</span>
+            <img src="https://images.unsplash.com/photo-1606728035253-49e8a23146de?q=80&w=800&auto=format&fit=crop" alt="Geprek Mozarella" loading="lazy">
+          </div>
+          <div class="body"><div class="row-top"><h3>Ayam Geprek Mozarella</h3><span class="price">Rp 23K</span></div><p>Kombinasi pedas dan gurih keju yang selalu jadi rebutan.</p></div>
+        </div>
+        <div class="menu-card reveal slide-up d2">
+          <div class="img-wrap">
+            <span class="badge">Favorit #3</span>
+            <img src="https://images.unsplash.com/photo-1497534446932-c925b458314e?q=80&w=800&auto=format&fit=crop" alt="Es Kelapa Muda" loading="lazy">
+          </div>
+          <div class="body"><div class="row-top"><h3>Es Kelapa Muda</h3><span class="price">Rp 12K</span></div><p>Penutup terbaik usai mencicipi Level Bursel Punya.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="container"><div class="divider-shape"></div></div>
+
+<!-- =========================================================
+     GALERI
+========================================================= -->
+<section class="section-pad wood-bg" id="galeri">
+  <div class="container">
+    <div class="section-head reveal fade">
+      <div class="eyebrow" style="justify-content:center;">Galeri</div>
+      <h2 class="section-title">Suasana <em>Kedai Fiksu.</em></h2>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item g1 reveal zoom-in"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=900&auto=format&fit=crop" alt="Interior kedai" loading="lazy"><div class="gallery-overlay"><span>Ruang Makan</span><i class="fa-solid fa-expand"></i></div></div>
+      <div class="gallery-item reveal zoom-in d1"><img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?q=80&w=600&auto=format&fit=crop" alt="Proses menggeprek ayam" loading="lazy"><div class="gallery-overlay"><span>Proses Geprek</span><i class="fa-solid fa-expand"></i></div></div>
+      <div class="gallery-item reveal zoom-in d2"><img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?q=80&w=600&auto=format&fit=crop" alt="Sambal ulek" loading="lazy"><div class="gallery-overlay"><span>Sambal Ulek</span><i class="fa-solid fa-expand"></i></div></div>
+      <div class="gallery-item g4 reveal zoom-in d3"><img src="https://images.unsplash.com/photo-1559925393-8be0ec4767c8?q=80&w=900&auto=format&fit=crop" alt="Meja pelanggan" loading="lazy"><div class="gallery-overlay"><span>Meja Pelanggan</span><i class="fa-solid fa-expand"></i></div></div>
+      <div class="gallery-item reveal zoom-in d1"><img src="https://images.unsplash.com/photo-1551218808-94e220e084d2?q=80&w=600&auto=format&fit=crop" alt="Hidangan disajikan" loading="lazy"><div class="gallery-overlay"><span>Hidangan Disajikan</span><i class="fa-solid fa-expand"></i></div></div>
+      <div class="gallery-item reveal zoom-in d2"><img src="https://images.unsplash.com/photo-1576866209830-589e1bfbaa4d?q=80&w=600&auto=format&fit=crop" alt="Minuman segar" loading="lazy"><div class="gallery-overlay"><span>Minuman Segar</span><i class="fa-solid fa-expand"></i></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     TESTIMONI SLIDER OTOMATIS
+========================================================= -->
+<section class="section-pad dark-bg" id="testimoni">
+  <div class="container">
+    <div class="section-head reveal fade">
+      <div class="eyebrow" style="justify-content:center;">Testimoni</div>
+      <h2 class="section-title" style="color:var(--cream);">Apa kata <em>pelanggan kami.</em></h2>
+    </div>
+    <div class="testi-wrap">
+      <div class="testi-slide active">
+        <div class="testi-quote"><i class="fa-solid fa-quote-left"></i></div>
+        <p class="testi-text">Sambalnya beda dari yang lain, terasa baru diulek. Level Mantap pas banget buat saya yang suka pedas tapi nggak ekstrem.</p>
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-name">Andi Latuconsina</div>
+        <div class="testi-role">Warga Namrole</div>
+      </div>
+      <div class="testi-slide">
+        <div class="testi-quote"><i class="fa-solid fa-quote-left"></i></div>
+        <p class="testi-text">Pelayanannya ramah, ayamnya selalu renyah meski dibawa pulang. Kedai favorit keluarga kami setiap akhir pekan.</p>
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-name">Rina Soumokil</div>
+        <div class="testi-role">Pelanggan Tetap</div>
+      </div>
+      <div class="testi-slide">
+        <div class="testi-quote"><i class="fa-solid fa-quote-left"></i></div>
+        <p class="testi-text">Berani coba Level Habis Akal waktu acara komunitas, dan tidak menyesal — pedasnya jujur, bukan cuma panas di mulut.</p>
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-name">Yusuf Wael</div>
+        <div class="testi-role">Pengunjung dari Leksula</div>
+      </div>
+      <div class="testi-dots">
+        <button class="active" data-i="0"></button>
+        <button data-i="1"></button>
+        <button data-i="2"></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     JAM OPERASIONAL & KONTAK
+========================================================= -->
+<section class="section-pad wood-bg" id="kontak">
+  <div class="container">
+    <div class="section-head reveal fade">
+      <div class="eyebrow" style="justify-content:center;">Informasi</div>
+      <h2 class="section-title">Jam Operasional & <em>Kontak.</em></h2>
+    </div>
+    <div class="info-strip reveal slide-up">
+      <div class="info-block">
+        <i class="fa-regular fa-clock"></i>
+        <h4>Jam Operasional</h4>
+        <div class="hours-row"><span>Senin – Jumat</span><span>10.00 – 21.00</span></div>
+        <div class="hours-row"><span>Sabtu</span><span>10.00 – 21.00</span></div>
+        <div class="hours-row"><span>Minggu</span><span>Tutup</span></div>
+      </div>
+      <div class="info-block">
+        <i class="fa-solid fa-location-dot"></i>
+        <h4>Alamat</h4>
+        <p>Jl. Kabupaten, Elfule,<br>Kec. Namrole, Kabupaten Buru Selatan,<br>Provinsi Maluku</p>
+      </div>
+      <div class="info-block">
+        <i class="fa-brands fa-whatsapp"></i>
+        <h4>WhatsApp & Telepon</h4>
+        <p>Pemesanan, antar, dan reservasi meja melalui WhatsApp.</p>
+        <a class="wa-link" href="https://wa.me/6282137777184" target="_blank" rel="noopener">+62 821-3777-7184 <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="container"><div class="divider-shape"></div></div>
+
+<!-- =========================================================
+     MAP + FORM PESAN / RESERVASI
+========================================================= -->
+<section class="section-pad wood-bg" id="pesan">
+  <div class="container">
+    <div class="section-head reveal fade">
+      <div class="eyebrow" style="justify-content:center;">Kunjungi & Pesan</div>
+      <h2 class="section-title">Pesan meja Anda <em>sekarang.</em></h2>
+    </div>
+    <div class="map-res-grid">
+      <div class="map-frame reveal slide-up">
+        <iframe
+          src="https://www.google.com/maps?q=Jl.+Kabupaten,+Elfule,+Kec.+Namrole,+Kabupaten+Buru+Selatan,+Maluku&output=embed"
+          allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          title="Lokasi Kedai Fiksu di Google Maps"></iframe>
+      </div>
+
+      <form class="res-form reveal slide-up d1" id="reservationForm">
+        <h3>Form Reservasi / Pemesanan</h3>
+        <p class="section-sub">Isi data di bawah ini. Tim kami akan menghubungi Anda untuk konfirmasi (form ini belum terhubung ke server).</p>
+
+        <div class="form-row">
+          <div class="field"><label for="resName">Nama Lengkap</label><input type="text" id="resName" placeholder="Nama Anda" required></div>
+          <div class="field"><label for="resPhone">No. WhatsApp</label><input type="tel" id="resPhone" placeholder="08xx-xxxx-xxxx" required></div>
+        </div>
+
+        <div class="form-row">
+          <div class="field"><label for="resDate">Tanggal</label><input type="date" id="resDate" required></div>
+          <div class="field"><label for="resTime">Jam</label><input type="time" id="resTime" required></div>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="resGuests">Jumlah Tamu</label>
+            <select id="resGuests" required>
+              <option value="">Pilih jumlah</option>
+              <option>1 – 2 Orang</option>
+              <option>3 – 5 Orang</option>
+              <option>6 – 10 Orang</option>
+              <option>Lebih dari 10 Orang</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="resSpice">Level Pedas Favorit</label>
+            <select id="resSpice">
+              <option>Original</option>
+              <option>Sedang</option>
+              <option selected>Mantap</option>
+              <option>Bursel Punya</option>
+              <option>Habis Akal</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field" style="margin-bottom:18px;">
+          <label for="resNote">Catatan Tambahan</label>
+          <textarea id="resNote" placeholder="Permintaan khusus, alergi, dsb."></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary"><i class="fa-regular fa-paper-plane"></i> Kirim Pesanan</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     FAQ
+========================================================= -->
+<section class="section-pad dark-bg" id="faq">
+  <div class="container">
+    <div class="section-head reveal fade">
+      <div class="eyebrow" style="justify-content:center;">FAQ</div>
+      <h2 class="section-title" style="color:var(--cream);">Pertanyaan yang <em>sering ditanyakan.</em></h2>
+    </div>
+
+    <div class="faq-list reveal slide-up">
+      <div class="faq-item open">
+        <button class="faq-q">Apakah Kedai Fiksu menerima pesan antar?<i class="fa-solid fa-plus"></i></button>
+        <div class="faq-a">Ya, kami melayani pesan antar untuk area Namrole. Silakan hubungi WhatsApp kami untuk informasi jangkauan dan ongkos kirim.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Bagaimana cara memilih tingkat kepedasan?<i class="fa-solid fa-plus"></i></button>
+        <div class="faq-a">Cukup sebutkan level pedas yang diinginkan (Original hingga Habis Akal) saat memesan langsung, via telepon, atau di form reservasi.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Apakah perlu reservasi sebelum datang?<i class="fa-solid fa-plus"></i></button>
+        <div class="faq-a">Untuk kunjungan biasa tidak wajib, namun untuk rombongan besar atau acara khusus, kami sarankan reservasi terlebih dahulu melalui form atau WhatsApp.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Apakah ada menu tanpa pedas untuk anak-anak?<i class="fa-solid fa-plus"></i></button>
+        <div class="faq-a">Tentu. Pilihan "Original" disajikan tanpa sambal sehingga aman dan ramah untuk anak-anak.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Metode pembayaran apa saja yang diterima?<i class="fa-solid fa-plus"></i></button>
+        <div class="faq-a">Saat ini kami menerima pembayaran tunai di tempat. Untuk metode lain, silakan tanyakan langsung melalui WhatsApp.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     FOOTER
+========================================================= -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#hero" class="logo"><span class="ic"><i class="fa-solid fa-mug-saucer"></i></span>Kedai <em>Fiksu</em></a>
+        <p>Ayam geprek hangat dengan sambal yang diulek sesuai pesanan, dari kedai kecil di Elfule untuk warga dan pelancong Namrole.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="https://wa.me/6282137777184" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+          <a href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>Navigasi</h5>
+        <a href="#tentang">Tentang Kedai</a>
+        <a href="#menu">Menu</a>
+        <a href="#galeri">Galeri</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <div class="footer-col">
+        <h5>Kontak</h5>
+        <a href="https://wa.me/6282137777184" target="_blank" rel="noopener">+62 821-3777-7184</a>
+        <a href="mailto:halo@kedaifiksu.id">halo@kedaifiksu.id</a>
+        <p>Jl. Kabupaten, Elfule, Namrole</p>
+      </div>
+      <div class="footer-col">
+        <h5>Jam Buka</h5>
+        <p>Senin – Sabtu<br>10.00 – 21.00</p>
+        <p>Minggu: Tutup</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> Kedai Fiksu — Namrole, Buru Selatan, Maluku. Seluruh hak cipta dilindungi.</span>
+      <span>Dibuat dengan <i class="fa-solid fa-heart" style="color:var(--amber);"></i> untuk pencinta pedas</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Floating buttons -->
+<a id="waFloat" href="https://wa.me/6282137777184" target="_blank" rel="noopener" aria-label="Chat WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+<button id="backToTop" aria-label="Kembali ke atas"><i class="fa-solid fa-arrow-up"></i></button>
+
+<!-- Toast notification -->
+<div class="toast" id="toast">
+  <i class="fa-solid fa-circle-check toast-icon"></i>
+  <div class="toast-text">
+    <strong>Pesanan terkirim!</strong>
+    <span>Tim Kedai Fiksu akan segera menghubungi Anda.</span>
+  </div>
+</div>
+
+<!-- =====================================================================
+     JAVASCRIPT (VANILLA JS)
+     ===================================================================== -->
+<script>
+/* ---------------------------------------------------------------
+   1. LOADING SCREEN
+--------------------------------------------------------------- */
+window.addEventListener('load', () => {
+  const loader = document.getElementById('loader');
+  setTimeout(() => loader.classList.add('hidden'), 450);
+});
+
+/* ---------------------------------------------------------------
+   2. NAVBAR SCROLL EFFECT + BACK TO TOP + PARALLAX HERO
+--------------------------------------------------------------- */
+const navbar = document.getElementById('navbar');
+const backToTop = document.getElementById('backToTop');
+const heroBg = document.getElementById('heroBg');
+
+function onScroll(){
+  const y = window.scrollY;
+
+  // Navbar berubah warna saat scroll
+  navbar.classList.toggle('scrolled', y > 60);
+
+  // Back to top muncul setelah scroll cukup jauh
+  backToTop.classList.toggle('show', y > 500);
+
+  // Parallax ringan pada gambar hero (hanya bergerak selama hero terlihat)
+  if(y < window.innerHeight){
+    heroBg.style.transform = `translateY(${y * 0.25}px)`;
+  }
+}
+window.addEventListener('scroll', onScroll, { passive:true });
+onScroll();
+
+document.getElementById('year').textContent = new Date().getFullYear();
+
+/* ---------------------------------------------------------------
+   3. BACK TO TOP CLICK
+--------------------------------------------------------------- */
+backToTop.addEventListener('click', () => {
+  window.scrollTo({ top:0, behavior:'smooth' });
+});
+
+/* ---------------------------------------------------------------
+   4. MOBILE MENU
+--------------------------------------------------------------- */
+const burger = document.getElementById('burger');
+const mobileMenu = document.getElementById('mobileMenu');
+const mobileOverlay = document.getElementById('mobileOverlay');
+
+function closeMobileMenu(){
+  burger.classList.remove('open');
+  mobileMenu.classList.remove('open');
+  mobileOverlay.classList.remove('open');
+}
+burger.addEventListener('click', () => {
+  burger.classList.toggle('open');
+  mobileMenu.classList.toggle('open');
+  mobileOverlay.classList.toggle('open');
+});
+mobileOverlay.addEventListener('click', closeMobileMenu);
+mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMobileMenu));
+
+/* ---------------------------------------------------------------
+   5. SCROLL REVEAL (Fade / Slide Up / Zoom In) via IntersectionObserver
+--------------------------------------------------------------- */
+const revealEls = document.querySelectorAll('.reveal');
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      entry.target.classList.add('is-visible');
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold:0.15, rootMargin:'0px 0px -60px 0px' });
+revealEls.forEach(el => revealObserver.observe(el));
+
+/* ---------------------------------------------------------------
+   6. MENU TABS
+--------------------------------------------------------------- */
+const tabBtns = document.querySelectorAll('.tab-btn');
+const tabPanels = document.querySelectorAll('.tab-panel');
+tabBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    const target = btn.getAttribute('data-tab');
+    tabBtns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    tabPanels.forEach(panel => panel.classList.toggle('active', panel.id === target));
+  });
+});
+
+/* ---------------------------------------------------------------
+   7. TESTIMONIAL AUTO SLIDER
+--------------------------------------------------------------- */
+const testiSlides = document.querySelectorAll('.testi-slide');
+const testiDots = document.querySelectorAll('.testi-dots button');
+let testiIndex = 0, testiInterval;
+
+function showTesti(i){
+  testiSlides.forEach(s => s.classList.remove('active'));
+  testiDots.forEach(d => d.classList.remove('active'));
+  testiSlides[i].classList.add('active');
+  testiDots[i].classList.add('active');
+  testiIndex = i;
+}
+function nextTesti(){ showTesti((testiIndex + 1) % testiSlides.length); }
+function startTestiAutoplay(){ testiInterval = setInterval(nextTesti, 5000); }
+function stopTestiAutoplay(){ clearInterval(testiInterval); }
+
+testiDots.forEach(dot => {
+  dot.addEventListener('click', () => {
+    showTesti(parseInt(dot.getAttribute('data-i'), 10));
+    stopTestiAutoplay();
+    startTestiAutoplay();
+  });
+});
+startTestiAutoplay();
+
+/* ---------------------------------------------------------------
+   8. FAQ ACCORDION
+--------------------------------------------------------------- */
+document.querySelectorAll('.faq-q').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const item = btn.parentElement;
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if(!isOpen) item.classList.add('open');
+  });
+});
+
+/* ---------------------------------------------------------------
+   9. TOAST NOTIFICATION
+--------------------------------------------------------------- */
+const toast = document.getElementById('toast');
+let toastTimer;
+function showToast(title, message){
+  toast.querySelector('strong').textContent = title;
+  toast.querySelector('span').textContent = message;
+  toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove('show'), 4000);
+}
+
+/* ---------------------------------------------------------------
+   10. FORM PESAN / RESERVASI (tanpa backend — simulasi sukses + toast)
+--------------------------------------------------------------- */
+const reservationForm = document.getElementById('reservationForm');
+reservationForm.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const submitBtn = reservationForm.querySelector('button[type="submit"]');
+  const originalHTML = submitBtn.innerHTML;
+
+  submitBtn.innerHTML = '<i class="fa-solid fa-check"></i> Terkirim';
+  showToast('Pesanan terkirim!', 'Tim Kedai Fiksu akan segera menghubungi Anda melalui WhatsApp.');
+
+  setTimeout(() => {
+    reservationForm.reset();
+    submitBtn.innerHTML = originalHTML;
+  }, 2200);
+});
+
+/* Tombol "Pesan Sekarang" pada navbar/hero juga memicu notifikasi ringan
+   saat diarahkan ke WhatsApp (opsional, hanya untuk umpan balik visual) */
+document.querySelectorAll('a[href^="https://wa.me"]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    showToast('Membuka WhatsApp…', 'Anda akan diarahkan untuk memesan langsung.');
+  });
+});
+
+/* ---------------------------------------------------------------
+   11. SMOOTH SCROLL UNTUK SEMUA LINK INTERNAL
+--------------------------------------------------------------- */
+document.querySelectorAll('a[href^="#"]').forEach(link => {
+  link.addEventListener('click', (e) => {
+    const targetId = link.getAttribute('href');
+    if(targetId.length > 1){
+      const target = document.querySelector(targetId);
+      if(target){
+        e.preventDefault();
+        const offset = 90;
+        const top = target.getBoundingClientRect().top + window.scrollY - offset;
+        window.scrollTo({ top, behavior:'smooth' });
+      }
+    }
+  });
+});
+
+/* ---------------------------------------------------------------
+   12. GALLERY HOVER FALLBACK UNTUK PERANGKAT SENTUH
+--------------------------------------------------------------- */
+document.querySelectorAll('.gallery-item').forEach(item => {
+  item.addEventListener('click', () => item.classList.toggle('force-hover'));
+});
+</script>
+
+</body>
+</html>
